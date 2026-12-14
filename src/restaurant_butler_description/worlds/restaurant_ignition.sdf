@@ -1,0 +1,1260 @@
+<?xml version='1.0' encoding='utf-8'?>
+<sdf version="1.6">
+  <world name="restaurant_world">
+    <physics name="default_physics" type="ignored">
+      <max_step_size>0.001</max_step_size>
+      <real_time_factor>1</real_time_factor>
+    </physics>
+    <model name="restaurant_floor">
+      <static>true</static>
+      <link name="floor">
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>12 9 0.1</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>12 9 0.1</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.62 0.50 0.37 1</ambient>
+            <diffuse>0.62 0.50 0.37 1</diffuse>
+          </material>
+        </visual>
+        <!-- Decorative dining rug runner -->
+        <visual name="dining_rug">
+          <pose>1.15 -0.2 0.052 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>2.6 7.4 0.004</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.36 0.16 0.14 1</ambient>
+            <diffuse>0.36 0.16 0.14 1</diffuse>
+          </material>
+        </visual>
+        <visual name="dining_rug_border">
+          <pose>1.15 -0.2 0.051 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>2.75 7.55 0.002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.78 0.62 0.28 1</ambient>
+            <diffuse>0.78 0.62 0.28 1</diffuse>
+          </material>
+        </visual>
+        <!-- Kitchen tile floor zone -->
+        <visual name="kitchen_tile_zone">
+          <pose>-3.8 2.8 0.052 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>4.0 3.1 0.004</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.82 0.80 0.75 1</ambient>
+            <diffuse>0.82 0.80 0.75 1</diffuse>
+          </material>
+        </visual>
+        <!-- Home dock pad at (0, 0) -->
+        <visual name="home_pad_outer">
+          <pose>0.0 0.0 0.053 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.34</radius>
+              <length>0.004</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.78 0.62 0.26 1</ambient>
+            <diffuse>0.78 0.62 0.26 1</diffuse>
+          </material>
+        </visual>
+        <visual name="home_pad_inner">
+          <pose>0.0 0.0 0.055 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.27</radius>
+              <length>0.004</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.12 0.42 0.32 1</ambient>
+            <diffuse>0.12 0.42 0.32 1</diffuse>
+          </material>
+        </visual>
+        <!-- Kitchen pickup pad at (-2.8, 1.9) -->
+        <visual name="kitchen_pad_outer">
+          <pose>-2.8 1.9 0.053 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.32</radius>
+              <length>0.004</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.85 0.55 0.16 1</ambient>
+            <diffuse>0.85 0.55 0.16 1</diffuse>
+          </material>
+        </visual>
+        <visual name="kitchen_pad_inner">
+          <pose>-2.8 1.9 0.055 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.25</radius>
+              <length>0.004</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.25 0.18 0.12 1</ambient>
+            <diffuse>0.25 0.18 0.12 1</diffuse>
+          </material>
+        </visual>
+        <!-- Table service pads -->
+        <visual name="table1_pad">
+          <pose>0.15 2.3 0.054 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.24</radius>
+              <length>0.004</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.78 0.62 0.28 1</ambient>
+            <diffuse>0.78 0.62 0.28 1</diffuse>
+          </material>
+        </visual>
+        <visual name="table2_pad">
+          <pose>0.15 -0.2 0.054 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.24</radius>
+              <length>0.004</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.78 0.62 0.28 1</ambient>
+            <diffuse>0.78 0.62 0.28 1</diffuse>
+          </material>
+        </visual>
+        <visual name="table3_pad">
+          <pose>0.15 -2.7 0.054 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.24</radius>
+              <length>0.004</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.78 0.62 0.28 1</ambient>
+            <diffuse>0.78 0.62 0.28 1</diffuse>
+          </material>
+        </visual>
+      </link>
+      <pose>0 0 -0.06 0 0 0</pose>
+    </model>
+    <model name="back_wall">
+      <static>true</static>
+      <link name="wall">
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>12 0.15 2.5</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>12 0.15 2.5</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.90 0.86 0.78 1</ambient>
+            <diffuse>0.90 0.86 0.78 1</diffuse>
+          </material>
+        </visual>
+        <visual name="wainscot">
+          <pose>0 -0.02 -0.82 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>11.9 0.16 0.85</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.26 0.16 0.10 1</ambient>
+            <diffuse>0.26 0.16 0.10 1</diffuse>
+          </material>
+        </visual>
+      </link>
+      <pose>0 4.5 1.25 0 0 0</pose>
+    </model>
+    <model name="left_wall">
+      <static>true</static>
+      <link name="wall">
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>0.15 9 2.5</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.15 9 2.5</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.90 0.86 0.78 1</ambient>
+            <diffuse>0.90 0.86 0.78 1</diffuse>
+          </material>
+        </visual>
+        <visual name="wainscot">
+          <pose>0.02 0 -0.82 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.16 8.9 0.85</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.26 0.16 0.10 1</ambient>
+            <diffuse>0.26 0.16 0.10 1</diffuse>
+          </material>
+        </visual>
+      </link>
+      <pose>-6 0 1.25 0 0 0</pose>
+    </model>
+    <model name="right_wall">
+      <static>true</static>
+      <link name="wall">
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>0.15 9 2.5</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.15 9 2.5</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.90 0.86 0.78 1</ambient>
+            <diffuse>0.90 0.86 0.78 1</diffuse>
+          </material>
+        </visual>
+        <visual name="wainscot">
+          <pose>-0.02 0 -0.82 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.16 8.9 0.85</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.26 0.16 0.10 1</ambient>
+            <diffuse>0.26 0.16 0.10 1</diffuse>
+          </material>
+        </visual>
+      </link>
+      <pose>6 0 1.25 0 0 0</pose>
+    </model>
+    <!-- French Door Entrance on South Wall -->
+    <model name="french_door_entrance">
+      <static>true</static>
+      <pose>0 -4.5 0 0 0 0</pose>
+      <link name="facade">
+        <collision name="left_wall_col">
+          <pose>-3.7 0 1.25 0 0 0</pose>
+          <geometry><box><size>4.6 0.15 2.5</size></box></geometry>
+        </collision>
+        <visual name="left_wall_vis">
+          <pose>-3.7 0 1.25 0 0 0</pose>
+          <geometry><box><size>4.6 0.15 2.5</size></box></geometry>
+          <material><ambient>0.90 0.86 0.78 1</ambient><diffuse>0.90 0.86 0.78 1</diffuse></material>
+        </visual>
+        <collision name="right_wall_col">
+          <pose>3.7 0 1.25 0 0 0</pose>
+          <geometry><box><size>4.6 0.15 2.5</size></box></geometry>
+        </collision>
+        <visual name="right_wall_vis">
+          <pose>3.7 0 1.25 0 0 0</pose>
+          <geometry><box><size>4.6 0.15 2.5</size></box></geometry>
+          <material><ambient>0.90 0.86 0.78 1</ambient><diffuse>0.90 0.86 0.78 1</diffuse></material>
+        </visual>
+        <visual name="door_header">
+          <pose>0 0 2.32 0 0 0</pose>
+          <geometry><box><size>2.8 0.20 0.36</size></box></geometry>
+          <material><ambient>0.20 0.12 0.08 1</ambient><diffuse>0.20 0.12 0.08 1</diffuse></material>
+        </visual>
+        <visual name="cafe_sign_gold">
+          <pose>0 0.11 2.32 0 0 0</pose>
+          <geometry><box><size>2.2 0.03 0.22</size></box></geometry>
+          <material><ambient>0.82 0.64 0.26 1</ambient><diffuse>0.82 0.64 0.26 1</diffuse></material>
+        </visual>
+        <!-- Open French glass double doors -->
+        <visual name="french_door_left_frame">
+          <pose>-1.25 0.55 1.08 0 0 0.35</pose>
+          <geometry><box><size>0.08 1.05 2.12</size></box></geometry>
+          <material><ambient>0.22 0.13 0.08 1</ambient><diffuse>0.22 0.13 0.08 1</diffuse></material>
+        </visual>
+        <visual name="french_door_left_glass">
+          <pose>-1.25 0.55 1.15 0 0 0.35</pose>
+          <geometry><box><size>0.03 0.86 1.65</size></box></geometry>
+          <material><ambient>0.65 0.82 0.90 0.45</ambient><diffuse>0.65 0.82 0.90 0.45</diffuse></material>
+        </visual>
+        <visual name="french_door_right_frame">
+          <pose>1.25 0.55 1.08 0 0 -0.35</pose>
+          <geometry><box><size>0.08 1.05 2.12</size></box></geometry>
+          <material><ambient>0.22 0.13 0.08 1</ambient><diffuse>0.22 0.13 0.08 1</diffuse></material>
+        </visual>
+        <visual name="french_door_right_glass">
+          <pose>1.25 0.55 1.15 0 0 -0.35</pose>
+          <geometry><box><size>0.03 0.86 1.65</size></box></geometry>
+          <material><ambient>0.65 0.82 0.90 0.45</ambient><diffuse>0.65 0.82 0.90 0.45</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="kitchen_counter">
+      <static>true</static>
+      <link name="counter">
+        <collision name="body_collision">
+          <pose>0 0 0.45 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>2.8 0.8 0.9</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="body">
+          <pose>0 0 0.45 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>2.8 0.8 0.9</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.26 0.16 0.09 1</ambient>
+            <diffuse>0.26 0.16 0.09 1</diffuse>
+          </material>
+        </visual>
+        <visual name="top">
+          <pose>0 0 0.93 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>2.9 0.9 0.08</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.90 0.89 0.86 1</ambient>
+            <diffuse>0.90 0.89 0.86 1</diffuse>
+          </material>
+        </visual>
+        <!-- Espresso machine & cloche props on counter -->
+        <visual name="espresso_machine">
+          <pose>-0.75 0.05 1.17 0 0 0</pose>
+          <geometry><box><size>0.46 0.34 0.40</size></box></geometry>
+          <material><ambient>0.70 0.72 0.75 1</ambient><diffuse>0.70 0.72 0.75 1</diffuse></material>
+        </visual>
+        <visual name="pastry_stand">
+          <pose>0.65 -0.05 1.03 0 0 0</pose>
+          <geometry><cylinder><radius>0.18</radius><length>0.12</length></cylinder></geometry>
+          <material><ambient>0.82 0.64 0.28 1</ambient><diffuse>0.82 0.64 0.28 1</diffuse></material>
+        </visual>
+        <visual name="pastry_dome">
+          <pose>0.65 -0.05 1.12 0 0 0</pose>
+          <geometry><sphere><radius>0.16</radius></sphere></geometry>
+          <material><ambient>0.78 0.88 0.92 0.5</ambient><diffuse>0.78 0.88 0.92 0.5</diffuse></material>
+        </visual>
+      </link>
+      <pose>-3.8 2.8 0 0 0 0</pose>
+    </model>
+    <model name="kitchen_shelf">
+      <static>true</static>
+      <link name="shelf">
+        <visual name="shelf_body">
+          <pose>0 0 0.8 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>2.5 0.35 1.6</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.32 0.19 0.11 1</ambient>
+            <diffuse>0.32 0.19 0.11 1</diffuse>
+          </material>
+        </visual>
+        <visual name="shelf_top">
+          <pose>0 0 1.65 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>2.6 0.45 0.08</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.82 0.64 0.28 1</ambient>
+            <diffuse>0.82 0.64 0.28 1</diffuse>
+          </material>
+        </visual>
+      </link>
+      <pose>-3.8 4.0 0 0 0 0</pose>
+    </model>
+    <model name="table_1">
+      <static>true</static>
+      <link name="table">
+        <collision name="top_collision">
+          <pose>0 0 0.75 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>1.3 0.9 0.12</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="top">
+          <pose>0 0 0.75 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>1.3 0.9 0.12</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.42 0.20 0.10 1</ambient>
+            <diffuse>0.42 0.20 0.10 1</diffuse>
+          </material>
+        </visual>
+        <visual name="table_runner">
+          <pose>0 0 0.812 0 0 0</pose>
+          <geometry><box><size>1.28 0.28 0.004</size></box></geometry>
+          <material><ambient>0.92 0.88 0.80 1</ambient><diffuse>0.92 0.88 0.80 1</diffuse></material>
+        </visual>
+        <visual name="lamp_base">
+          <pose>0 0 0.85 0 0 0</pose>
+          <geometry><cylinder><radius>0.06</radius><length>0.07</length></cylinder></geometry>
+          <material><ambient>0.82 0.64 0.28 1</ambient><diffuse>0.82 0.64 0.28 1</diffuse></material>
+        </visual>
+        <visual name="lamp_shade">
+          <pose>0 0 0.93 0 0 0</pose>
+          <geometry><cylinder><radius>0.10</radius><length>0.09</length></cylinder></geometry>
+          <material><ambient>0.96 0.88 0.65 1</ambient><diffuse>0.96 0.88 0.65 1</diffuse></material>
+        </visual>
+        <visual name="plate_a">
+          <pose>-0.38 0.22 0.815 0 0 0</pose>
+          <geometry><cylinder><radius>0.11</radius><length>0.01</length></cylinder></geometry>
+          <material><ambient>0.95 0.95 0.93 1</ambient><diffuse>0.95 0.95 0.93 1</diffuse></material>
+        </visual>
+        <visual name="plate_b">
+          <pose>0.38 -0.22 0.815 0 0 0</pose>
+          <geometry><cylinder><radius>0.11</radius><length>0.01</length></cylinder></geometry>
+          <material><ambient>0.95 0.95 0.93 1</ambient><diffuse>0.95 0.95 0.93 1</diffuse></material>
+        </visual>
+        <visual name="leg1">
+          <pose>-0.52 -0.32 0.36 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.09 0.09 0.72</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.15 0.13 0.12 1</ambient>
+          </material>
+        </visual>
+        <visual name="leg2">
+          <pose>0.52 -0.32 0.36 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.09 0.09 0.72</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.15 0.13 0.12 1</ambient>
+          </material>
+        </visual>
+        <visual name="leg3">
+          <pose>-0.52 0.32 0.36 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.09 0.09 0.72</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.15 0.13 0.12 1</ambient>
+          </material>
+        </visual>
+        <visual name="leg4">
+          <pose>0.52 0.32 0.36 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.09 0.09 0.72</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.15 0.13 0.12 1</ambient>
+          </material>
+        </visual>
+      </link>
+      <pose>1.2 2.3 0 0 0 0</pose>
+    </model>
+    <model name="table_2">
+      <static>true</static>
+      <link name="table">
+        <collision name="top_collision">
+          <pose>0 0 0.75 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>1.3 0.9 0.12</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="top">
+          <pose>0 0 0.75 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>1.3 0.9 0.12</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.42 0.20 0.10 1</ambient>
+            <diffuse>0.42 0.20 0.10 1</diffuse>
+          </material>
+        </visual>
+        <visual name="table_runner">
+          <pose>0 0 0.812 0 0 0</pose>
+          <geometry><box><size>1.28 0.28 0.004</size></box></geometry>
+          <material><ambient>0.92 0.88 0.80 1</ambient><diffuse>0.92 0.88 0.80 1</diffuse></material>
+        </visual>
+        <visual name="lamp_base">
+          <pose>0 0 0.85 0 0 0</pose>
+          <geometry><cylinder><radius>0.06</radius><length>0.07</length></cylinder></geometry>
+          <material><ambient>0.82 0.64 0.28 1</ambient><diffuse>0.82 0.64 0.28 1</diffuse></material>
+        </visual>
+        <visual name="lamp_shade">
+          <pose>0 0 0.93 0 0 0</pose>
+          <geometry><cylinder><radius>0.10</radius><length>0.09</length></cylinder></geometry>
+          <material><ambient>0.96 0.88 0.65 1</ambient><diffuse>0.96 0.88 0.65 1</diffuse></material>
+        </visual>
+        <visual name="plate_a">
+          <pose>-0.38 0.22 0.815 0 0 0</pose>
+          <geometry><cylinder><radius>0.11</radius><length>0.01</length></cylinder></geometry>
+          <material><ambient>0.95 0.95 0.93 1</ambient><diffuse>0.95 0.95 0.93 1</diffuse></material>
+        </visual>
+        <visual name="plate_b">
+          <pose>0.38 -0.22 0.815 0 0 0</pose>
+          <geometry><cylinder><radius>0.11</radius><length>0.01</length></cylinder></geometry>
+          <material><ambient>0.95 0.95 0.93 1</ambient><diffuse>0.95 0.95 0.93 1</diffuse></material>
+        </visual>
+        <visual name="leg1">
+          <pose>-0.52 -0.32 0.36 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.09 0.09 0.72</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.25 0.16 0.1 1</ambient>
+          </material>
+        </visual>
+        <visual name="leg2">
+          <pose>0.52 -0.32 0.36 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.09 0.09 0.72</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.25 0.16 0.1 1</ambient>
+          </material>
+        </visual>
+        <visual name="leg3">
+          <pose>-0.52 0.32 0.36 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.09 0.09 0.72</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.25 0.16 0.1 1</ambient>
+          </material>
+        </visual>
+        <visual name="leg4">
+          <pose>0.52 0.32 0.36 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.09 0.09 0.72</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.25 0.16 0.1 1</ambient>
+          </material>
+        </visual>
+      </link>
+      <pose>1.2 -0.2 0 0 0 0</pose>
+    </model>
+    <model name="table_3">
+      <static>true</static>
+      <link name="table">
+        <collision name="top_collision">
+          <pose>0 0 0.75 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>1.3 0.9 0.12</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="top">
+          <pose>0 0 0.75 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>1.3 0.9 0.12</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.42 0.20 0.10 1</ambient>
+            <diffuse>0.42 0.20 0.10 1</diffuse>
+          </material>
+        </visual>
+        <visual name="table_runner">
+          <pose>0 0 0.812 0 0 0</pose>
+          <geometry><box><size>1.28 0.28 0.004</size></box></geometry>
+          <material><ambient>0.92 0.88 0.80 1</ambient><diffuse>0.92 0.88 0.80 1</diffuse></material>
+        </visual>
+        <visual name="lamp_base">
+          <pose>0 0 0.85 0 0 0</pose>
+          <geometry><cylinder><radius>0.06</radius><length>0.07</length></cylinder></geometry>
+          <material><ambient>0.82 0.64 0.28 1</ambient><diffuse>0.82 0.64 0.28 1</diffuse></material>
+        </visual>
+        <visual name="lamp_shade">
+          <pose>0 0 0.93 0 0 0</pose>
+          <geometry><cylinder><radius>0.10</radius><length>0.09</length></cylinder></geometry>
+          <material><ambient>0.96 0.88 0.65 1</ambient><diffuse>0.96 0.88 0.65 1</diffuse></material>
+        </visual>
+        <visual name="plate_a">
+          <pose>-0.38 0.22 0.815 0 0 0</pose>
+          <geometry><cylinder><radius>0.11</radius><length>0.01</length></cylinder></geometry>
+          <material><ambient>0.95 0.95 0.93 1</ambient><diffuse>0.95 0.95 0.93 1</diffuse></material>
+        </visual>
+        <visual name="plate_b">
+          <pose>0.38 -0.22 0.815 0 0 0</pose>
+          <geometry><cylinder><radius>0.11</radius><length>0.01</length></cylinder></geometry>
+          <material><ambient>0.95 0.95 0.93 1</ambient><diffuse>0.95 0.95 0.93 1</diffuse></material>
+        </visual>
+        <visual name="leg1">
+          <pose>-0.52 -0.32 0.36 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.09 0.09 0.72</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.25 0.16 0.1 1</ambient>
+          </material>
+        </visual>
+        <visual name="leg2">
+          <pose>0.52 -0.32 0.36 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.09 0.09 0.72</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.25 0.16 0.1 1</ambient>
+          </material>
+        </visual>
+        <visual name="leg3">
+          <pose>-0.52 0.32 0.36 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.09 0.09 0.72</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.25 0.16 0.1 1</ambient>
+          </material>
+        </visual>
+        <visual name="leg4">
+          <pose>0.52 0.32 0.36 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.09 0.09 0.72</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.25 0.16 0.1 1</ambient>
+          </material>
+        </visual>
+      </link>
+      <pose>1.2 -2.7 0 0 0 0</pose>
+    </model>
+    <model name="chair_1a">
+      <static>true</static>
+      <link name="chair">
+        <visual name="seat">
+          <pose>0 0 0.43 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.42 0.42 0.08</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.15 0.25 0.42 1</ambient>
+            <diffuse>0.15 0.25 0.42 1</diffuse>
+          </material>
+        </visual>
+        <visual name="back">
+          <pose>0 -0.18 0.72 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.42 0.08 0.58</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.15 0.25 0.42 1</ambient>
+          </material>
+        </visual>
+        <visual name="leg1">
+          <pose>-0.16 -0.15 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.06 0.06 0.4</size>
+            </box>
+          </geometry>
+        </visual>
+        <visual name="leg2">
+          <pose>0.16 -0.15 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.06 0.06 0.4</size>
+            </box>
+          </geometry>
+        </visual>
+        <visual name="leg3">
+          <pose>-0.16 0.15 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.06 0.06 0.4</size>
+            </box>
+          </geometry>
+        </visual>
+        <visual name="leg4">
+          <pose>0.16 0.15 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.06 0.06 0.4</size>
+            </box>
+          </geometry>
+        </visual>
+      </link>
+      <pose>1.2 3.15 0 0 0 0</pose>
+    </model>
+    <model name="chair_1b">
+      <static>true</static>
+      <link name="chair">
+        <visual name="seat">
+          <pose>0 0 0.43 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.42 0.42 0.08</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.15 0.25 0.42 1</ambient>
+          </material>
+        </visual>
+        <visual name="back">
+          <pose>0 0.18 0.72 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.42 0.08 0.58</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.15 0.25 0.42 1</ambient>
+          </material>
+        </visual>
+        <visual name="leg1">
+          <pose>-0.16 -0.15 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.06 0.06 0.4</size>
+            </box>
+          </geometry>
+        </visual>
+        <visual name="leg2">
+          <pose>0.16 -0.15 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.06 0.06 0.4</size>
+            </box>
+          </geometry>
+        </visual>
+        <visual name="leg3">
+          <pose>-0.16 0.15 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.06 0.06 0.4</size>
+            </box>
+          </geometry>
+        </visual>
+        <visual name="leg4">
+          <pose>0.16 0.15 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.06 0.06 0.4</size>
+            </box>
+          </geometry>
+        </visual>
+      </link>
+      <pose>1.2 1.45 0 0 0 0</pose>
+    </model>
+    <model name="chair_2a">
+      <static>true</static>
+      <link name="chair">
+        <visual name="seat">
+          <pose>0 0 0.43 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.42 0.42 0.08</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.15 0.25 0.42 1</ambient>
+          </material>
+        </visual>
+        <visual name="back">
+          <pose>0 -0.18 0.72 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.42 0.08 0.58</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.15 0.25 0.42 1</ambient>
+          </material>
+        </visual>
+        <visual name="leg1">
+          <pose>-0.16 -0.15 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.06 0.06 0.4</size>
+            </box>
+          </geometry>
+        </visual>
+        <visual name="leg2">
+          <pose>0.16 -0.15 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.06 0.06 0.4</size>
+            </box>
+          </geometry>
+        </visual>
+        <visual name="leg3">
+          <pose>-0.16 0.15 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.06 0.06 0.4</size>
+            </box>
+          </geometry>
+        </visual>
+        <visual name="leg4">
+          <pose>0.16 0.15 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.06 0.06 0.4</size>
+            </box>
+          </geometry>
+        </visual>
+      </link>
+      <pose>1.2 0.65 0 0 0 0</pose>
+    </model>
+    <model name="chair_2b">
+      <static>true</static>
+      <link name="chair">
+        <visual name="seat">
+          <pose>0 0 0.43 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.42 0.42 0.08</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.15 0.25 0.42 1</ambient>
+          </material>
+        </visual>
+        <visual name="back">
+          <pose>0 0.18 0.72 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.42 0.08 0.58</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.15 0.25 0.42 1</ambient>
+          </material>
+        </visual>
+        <visual name="leg1">
+          <pose>-0.16 -0.15 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.06 0.06 0.4</size>
+            </box>
+          </geometry>
+        </visual>
+        <visual name="leg2">
+          <pose>0.16 -0.15 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.06 0.06 0.4</size>
+            </box>
+          </geometry>
+        </visual>
+        <visual name="leg3">
+          <pose>-0.16 0.15 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.06 0.06 0.4</size>
+            </box>
+          </geometry>
+        </visual>
+        <visual name="leg4">
+          <pose>0.16 0.15 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.06 0.06 0.4</size>
+            </box>
+          </geometry>
+        </visual>
+      </link>
+      <pose>1.2 -1.05 0 0 0 0</pose>
+    </model>
+    <model name="chair_3a">
+      <static>true</static>
+      <link name="chair">
+        <visual name="seat">
+          <pose>0 0 0.43 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.42 0.42 0.08</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.15 0.25 0.42 1</ambient>
+          </material>
+        </visual>
+        <visual name="back">
+          <pose>0 -0.18 0.72 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.42 0.08 0.58</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.15 0.25 0.42 1</ambient>
+          </material>
+        </visual>
+        <visual name="leg1">
+          <pose>-0.16 -0.15 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.06 0.06 0.4</size>
+            </box>
+          </geometry>
+        </visual>
+        <visual name="leg2">
+          <pose>0.16 -0.15 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.06 0.06 0.4</size>
+            </box>
+          </geometry>
+        </visual>
+        <visual name="leg3">
+          <pose>-0.16 0.15 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.06 0.06 0.4</size>
+            </box>
+          </geometry>
+        </visual>
+        <visual name="leg4">
+          <pose>0.16 0.15 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.06 0.06 0.4</size>
+            </box>
+          </geometry>
+        </visual>
+      </link>
+      <pose>1.2 -2.25 0 0 0 0</pose>
+    </model>
+    <model name="chair_3b">
+      <static>true</static>
+      <link name="chair">
+        <visual name="seat">
+          <pose>0 0 0.43 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.42 0.42 0.08</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.15 0.25 0.42 1</ambient>
+          </material>
+        </visual>
+        <visual name="back">
+          <pose>0 0.18 0.72 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.42 0.08 0.58</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.15 0.25 0.42 1</ambient>
+          </material>
+        </visual>
+        <visual name="leg1">
+          <pose>-0.16 -0.15 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.06 0.06 0.4</size>
+            </box>
+          </geometry>
+        </visual>
+        <visual name="leg2">
+          <pose>0.16 -0.15 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.06 0.06 0.4</size>
+            </box>
+          </geometry>
+        </visual>
+        <visual name="leg3">
+          <pose>-0.16 0.15 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.06 0.06 0.4</size>
+            </box>
+          </geometry>
+        </visual>
+        <visual name="leg4">
+          <pose>0.16 0.15 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.06 0.06 0.4</size>
+            </box>
+          </geometry>
+        </visual>
+      </link>
+      <pose>1.2 -3.15 0 0 0 0</pose>
+    </model>
+    <model name="obstacle_box_1">
+      <static>true</static>
+      <pose>-0.8 2.8 0.4 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>0.5 0.5 0.8</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="planter_box">
+          <pose>0 0 -0.1 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.5 0.5 0.6</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.48 0.24 0.14 1</ambient>
+            <diffuse>0.48 0.24 0.14 1</diffuse>
+          </material>
+        </visual>
+        <visual name="planter_rim">
+          <pose>0 0 0.21 0 0 0</pose>
+          <geometry><box><size>0.53 0.53 0.04</size></box></geometry>
+          <material><ambient>0.78 0.62 0.28 1</ambient><diffuse>0.78 0.62 0.28 1</diffuse></material>
+        </visual>
+        <visual name="foliage">
+          <pose>0 0 0.36 0 0 0</pose>
+          <geometry><sphere><radius>0.26</radius></sphere></geometry>
+          <material><ambient>0.16 0.44 0.20 1</ambient><diffuse>0.16 0.44 0.20 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="obstacle_box_2">
+      <static>true</static>
+      <pose>-0.9 0.8 0.4 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>0.5 0.5 0.8</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="planter_box">
+          <pose>0 0 -0.1 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.5 0.5 0.6</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.48 0.24 0.14 1</ambient>
+            <diffuse>0.48 0.24 0.14 1</diffuse>
+          </material>
+        </visual>
+        <visual name="planter_rim">
+          <pose>0 0 0.21 0 0 0</pose>
+          <geometry><box><size>0.53 0.53 0.04</size></box></geometry>
+          <material><ambient>0.78 0.62 0.28 1</ambient><diffuse>0.78 0.62 0.28 1</diffuse></material>
+        </visual>
+        <visual name="foliage">
+          <pose>0 0 0.36 0 0 0</pose>
+          <geometry><sphere><radius>0.26</radius></sphere></geometry>
+          <material><ambient>0.16 0.44 0.20 1</ambient><diffuse>0.16 0.44 0.20 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="obstacle_box_3">
+      <static>true</static>
+      <pose>-0.9 -1.5 0.4 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>0.5 0.5 0.8</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="planter_box">
+          <pose>0 0 -0.1 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.5 0.5 0.6</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.48 0.24 0.14 1</ambient>
+            <diffuse>0.48 0.24 0.14 1</diffuse>
+          </material>
+        </visual>
+        <visual name="planter_rim">
+          <pose>0 0 0.21 0 0 0</pose>
+          <geometry><box><size>0.53 0.53 0.04</size></box></geometry>
+          <material><ambient>0.78 0.62 0.28 1</ambient><diffuse>0.78 0.62 0.28 1</diffuse></material>
+        </visual>
+        <visual name="foliage">
+          <pose>0 0 0.36 0 0 0</pose>
+          <geometry><sphere><radius>0.26</radius></sphere></geometry>
+          <material><ambient>0.16 0.44 0.20 1</ambient><diffuse>0.16 0.44 0.20 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="obstacle_cylinder">
+      <static>true</static>
+      <pose>0.5 -1.2 0.35 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry>
+            <cylinder>
+              <radius>0.25</radius>
+              <length>0.7</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <visual name="pot">
+          <pose>0 0 -0.05 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.25</radius>
+              <length>0.6</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.62 0.34 0.20 1</ambient>
+            <diffuse>0.62 0.34 0.20 1</diffuse>
+          </material>
+        </visual>
+        <visual name="brass_band">
+          <pose>0 0 0.22 0 0 0</pose>
+          <geometry><cylinder><radius>0.26</radius><length>0.05</length></cylinder></geometry>
+          <material><ambient>0.82 0.64 0.28 1</ambient><diffuse>0.82 0.64 0.28 1</diffuse></material>
+        </visual>
+        <visual name="foliage_base">
+          <pose>0 0 0.36 0 0 0</pose>
+          <geometry><sphere><radius>0.25</radius></sphere></geometry>
+          <material><ambient>0.18 0.48 0.22 1</ambient><diffuse>0.18 0.48 0.22 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <plugin filename="ignition-gazebo-physics-system" name="ignition::gazebo::systems::Physics" />
+    <plugin filename="ignition-gazebo-user-commands-system" name="ignition::gazebo::systems::UserCommands" />
+    <plugin filename="ignition-gazebo-scene-broadcaster-system" name="ignition::gazebo::systems::SceneBroadcaster" />
+    <plugin filename="ignition-gazebo-sensors-system" name="ignition::gazebo::systems::Sensors">
+      <render_engine>ogre2</render_engine>
+    </plugin>
+    <light name="sun" type="directional">
+      <cast_shadows>true</cast_shadows>
+      <pose>0 0 10 0 0 0</pose>
+      <direction>-0.4 0.2 -0.9</direction>
+      <diffuse>0.9 0.85 0.78 1</diffuse>
+      <specular>0.3 0.28 0.25 1</specular>
+    </light>
+    <light name="dining_warm_light" type="point">
+      <pose>0.8 0.0 2.8 0 0 0</pose>
+      <diffuse>0.95 0.88 0.75 1</diffuse>
+      <specular>0.2 0.2 0.2 1</specular>
+      <attenuation>
+        <range>12</range>
+        <constant>0.4</constant>
+        <linear>0.05</linear>
+        <quadratic>0.01</quadratic>
+      </attenuation>
+    </light>
+    <light name="kitchen_warm_light" type="point">
+      <pose>-3.2 2.4 2.8 0 0 0</pose>
+      <diffuse>0.95 0.92 0.85 1</diffuse>
+      <specular>0.2 0.2 0.2 1</specular>
+      <attenuation>
+        <range>10</range>
+        <constant>0.4</constant>
+        <linear>0.05</linear>
+        <quadratic>0.01</quadratic>
+      </attenuation>
+    </light>
+    <model name="ignition_ground">
+      <static>true</static>
+      <link name="ground_link">
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>30 30 0.1</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>30 30 0.1</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.65 0.65 0.65 1</ambient>
+            <diffuse>0.65 0.65 0.65 1</diffuse>
+          </material>
+        </visual>
+      </link>
+      <pose>0 0 -0.12 0 0 0</pose>
+    </model>
+  </world>
+</sdf>

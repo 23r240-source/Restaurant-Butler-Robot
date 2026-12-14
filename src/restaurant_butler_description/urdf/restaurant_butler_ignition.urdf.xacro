@@ -1,0 +1,384 @@
+<?xml version="1.0" encoding="utf-8"?>
+<robot name="restaurant_butler">
+
+  <!-- Materials -->
+  <material name="chassis_slate">
+    <color rgba="0.14 0.17 0.22 1" />
+  </material>
+  <material name="chassis_trim_gold">
+    <color rgba="0.82 0.64 0.28 1" />
+  </material>
+  <material name="led_cyan">
+    <color rgba="0.15 0.85 0.95 1" />
+  </material>
+  <material name="tray_walnut">
+    <color rgba="0.45 0.26 0.14 1" />
+  </material>
+  <material name="pillar_silver">
+    <color rgba="0.72 0.75 0.78 1" />
+  </material>
+  <material name="wheel_rubber">
+    <color rgba="0.07 0.07 0.08 1" />
+  </material>
+  <material name="caster_grey">
+    <color rgba="0.45 0.45 0.48 1" />
+  </material>
+  <material name="lidar_dark">
+    <color rgba="0.08 0.09 0.11 1" />
+  </material>
+  <material name="porcelain_white">
+    <color rgba="0.95 0.94 0.91 1" />
+  </material>
+  <material name="coffee_dark">
+    <color rgba="0.22 0.12 0.06 1" />
+  </material>
+
+  <link name="base_footprint" />
+
+  <link name="base_link">
+    <!-- Main chassis collision (kept compact for smooth navigation) -->
+    <collision>
+      <origin xyz="0 0 0" />
+      <geometry>
+        <box size="0.45 0.32 0.10" />
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="8.0" />
+      <inertia ixx="0.08" ixy="0" ixz="0" iyy="0.14" iyz="0" izz="0.18" />
+    </inertial>
+
+    <!-- Sleek rounded chassis base -->
+    <visual name="chassis_center">
+      <origin xyz="0 0 -0.01" />
+      <geometry>
+        <box size="0.30 0.32 0.09" />
+      </geometry>
+      <material name="chassis_slate" />
+    </visual>
+    <visual name="chassis_front_curve">
+      <origin xyz="0.14 0 -0.01" />
+      <geometry>
+        <cylinder radius="0.16" length="0.09" />
+      </geometry>
+      <material name="chassis_slate" />
+    </visual>
+    <visual name="chassis_rear_curve">
+      <origin xyz="-0.14 0 -0.01" />
+      <geometry>
+        <cylinder radius="0.16" length="0.09" />
+      </geometry>
+      <material name="chassis_slate" />
+    </visual>
+
+    <!-- Champagne-gold accent skirt -->
+    <visual name="trim_center">
+      <origin xyz="0 0 0.042" />
+      <geometry>
+        <box size="0.30 0.326 0.016" />
+      </geometry>
+      <material name="chassis_trim_gold" />
+    </visual>
+    <visual name="trim_front">
+      <origin xyz="0.14 0 0.042" />
+      <geometry>
+        <cylinder radius="0.163" length="0.016" />
+      </geometry>
+      <material name="chassis_trim_gold" />
+    </visual>
+    <visual name="trim_rear">
+      <origin xyz="-0.14 0 0.042" />
+      <geometry>
+        <cylinder radius="0.163" length="0.016" />
+      </geometry>
+      <material name="chassis_trim_gold" />
+    </visual>
+
+    <!-- Front LED status visor -->
+    <visual name="front_led_strip">
+      <origin xyz="0.285 0 0.005" />
+      <geometry>
+        <box size="0.035 0.18 0.022" />
+      </geometry>
+      <material name="led_cyan" />
+    </visual>
+
+    <!-- Side brushed-silver butler tower uprights (visual-only above LiDAR plane) -->
+    <visual name="pillar_left">
+      <origin xyz="-0.09 0.145 0.38" />
+      <geometry>
+        <cylinder radius="0.016" length="0.52" />
+      </geometry>
+      <material name="pillar_silver" />
+    </visual>
+    <visual name="pillar_right">
+      <origin xyz="-0.09 -0.145 0.38" />
+      <geometry>
+        <cylinder radius="0.016" length="0.52" />
+      </geometry>
+      <material name="pillar_silver" />
+    </visual>
+
+    <!-- Lower serving tray -->
+    <visual name="lower_tray_rim">
+      <origin xyz="0.0 0 0.28" />
+      <geometry>
+        <box size="0.36 0.30 0.022" />
+      </geometry>
+      <material name="chassis_slate" />
+    </visual>
+    <visual name="lower_tray_deck">
+      <origin xyz="0.0 0 0.292" />
+      <geometry>
+        <box size="0.33 0.27 0.008" />
+      </geometry>
+      <material name="tray_walnut" />
+    </visual>
+    <visual name="lower_saucer">
+      <origin xyz="0.04 0.05 0.30" />
+      <geometry>
+        <cylinder radius="0.055" length="0.008" />
+      </geometry>
+      <material name="porcelain_white" />
+    </visual>
+    <visual name="lower_cup">
+      <origin xyz="0.04 0.05 0.328" />
+      <geometry>
+        <cylinder radius="0.028" length="0.048" />
+      </geometry>
+      <material name="porcelain_white" />
+    </visual>
+    <visual name="lower_coffee">
+      <origin xyz="0.04 0.05 0.351" />
+      <geometry>
+        <cylinder radius="0.024" length="0.004" />
+      </geometry>
+      <material name="coffee_dark" />
+    </visual>
+
+    <!-- Upper serving tray with serving cloche -->
+    <visual name="upper_tray_rim">
+      <origin xyz="0.0 0 0.54" />
+      <geometry>
+        <box size="0.38 0.31 0.024" />
+      </geometry>
+      <material name="chassis_trim_gold" />
+    </visual>
+    <visual name="upper_tray_deck">
+      <origin xyz="0.0 0 0.553" />
+      <geometry>
+        <box size="0.35 0.28 0.008" />
+      </geometry>
+      <material name="tray_walnut" />
+    </visual>
+    <visual name="cloche_plate">
+      <origin xyz="0.02 0 0.562" />
+      <geometry>
+        <cylinder radius="0.095" length="0.01" />
+      </geometry>
+      <material name="porcelain_white" />
+    </visual>
+    <visual name="cloche_dome">
+      <origin xyz="0.02 0 0.57" />
+      <geometry>
+        <sphere radius="0.075" />
+      </geometry>
+      <material name="pillar_silver" />
+    </visual>
+    <visual name="cloche_knob">
+      <origin xyz="0.02 0 0.652" />
+      <geometry>
+        <sphere radius="0.015" />
+      </geometry>
+      <material name="chassis_trim_gold" />
+    </visual>
+  </link>
+
+  <joint name="base_joint" type="fixed">
+    <parent link="base_footprint" />
+    <child link="base_link" />
+    <origin xyz="0 0 0.15" />
+  </joint>
+
+  <link name="left_wheel">
+    <visual>
+      <origin rpy="1.5708 0 0" />
+      <geometry>
+        <cylinder radius="0.05" length="0.03" />
+      </geometry>
+      <material name="wheel_rubber" />
+    </visual>
+    <visual>
+      <origin rpy="1.5708 0 0" />
+      <geometry>
+        <cylinder radius="0.026" length="0.034" />
+      </geometry>
+      <material name="chassis_trim_gold" />
+    </visual>
+    <collision>
+      <origin rpy="1.5708 0 0" />
+      <geometry>
+        <cylinder radius="0.05" length="0.03" />
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="0.5" />
+      <inertia ixx="0.001" ixy="0" ixz="0" iyy="0.001" iyz="0" izz="0.001" />
+    </inertial>
+  </link>
+
+  <joint name="left_wheel_joint" type="continuous">
+    <parent link="base_link" />
+    <child link="left_wheel" />
+    <origin xyz="0 0.19 -0.10" />
+    <axis xyz="0 1 0" />
+  </joint>
+
+  <link name="right_wheel">
+    <visual>
+      <origin rpy="1.5708 0 0" />
+      <geometry>
+        <cylinder radius="0.05" length="0.03" />
+      </geometry>
+      <material name="wheel_rubber" />
+    </visual>
+    <visual>
+      <origin rpy="1.5708 0 0" />
+      <geometry>
+        <cylinder radius="0.026" length="0.034" />
+      </geometry>
+      <material name="chassis_trim_gold" />
+    </visual>
+    <collision>
+      <origin rpy="1.5708 0 0" />
+      <geometry>
+        <cylinder radius="0.05" length="0.03" />
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="0.5" />
+      <inertia ixx="0.001" ixy="0" ixz="0" iyy="0.001" iyz="0" izz="0.001" />
+    </inertial>
+  </link>
+
+  <joint name="right_wheel_joint" type="continuous">
+    <parent link="base_link" />
+    <child link="right_wheel" />
+    <origin xyz="0 -0.19 -0.10" />
+    <axis xyz="0 1 0" />
+  </joint>
+
+  <link name="caster_wheel">
+    <visual>
+      <geometry>
+        <sphere radius="0.04" />
+      </geometry>
+      <material name="caster_grey" />
+    </visual>
+    <collision>
+      <geometry>
+        <sphere radius="0.04" />
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="0.2" />
+      <inertia ixx="0.0002" ixy="0" ixz="0" iyy="0.0002" iyz="0" izz="0.0002" />
+    </inertial>
+  </link>
+
+  <joint name="caster_joint" type="fixed">
+    <parent link="base_link" />
+    <child link="caster_wheel" />
+    <origin xyz="0.16 0 -0.11" />
+  </joint>
+
+  <link name="rear_caster_wheel">
+    <visual>
+      <geometry>
+        <sphere radius="0.04" />
+      </geometry>
+      <material name="caster_grey" />
+    </visual>
+    <collision>
+      <geometry>
+        <sphere radius="0.04" />
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="0.2" />
+      <inertia ixx="0.0002" ixy="0" ixz="0" iyy="0.0002" iyz="0" izz="0.0002" />
+    </inertial>
+  </link>
+
+  <joint name="rear_caster_joint" type="fixed">
+    <parent link="base_link" />
+    <child link="rear_caster_wheel" />
+    <origin xyz="-0.16 0 -0.11" />
+  </joint>
+
+  <link name="lidar_link">
+    <visual>
+      <geometry>
+        <cylinder radius="0.048" length="0.042" />
+      </geometry>
+      <material name="lidar_dark" />
+    </visual>
+    <visual>
+      <origin xyz="0 0 0.022" />
+      <geometry>
+        <cylinder radius="0.042" length="0.006" />
+      </geometry>
+      <material name="led_cyan" />
+    </visual>
+    <inertial>
+      <mass value="0.1" />
+      <inertia ixx="0.0001" ixy="0" ixz="0" iyy="0.0001" iyz="0" izz="0.0001" />
+    </inertial>
+  </link>
+
+  <joint name="lidar_joint" type="fixed">
+    <parent link="base_link" />
+    <child link="lidar_link" />
+    <origin xyz="0 0 0.09" rpy="0 0 0" />
+  </joint>
+
+  <gazebo>
+    <plugin filename="ignition-gazebo-diff-drive-system" name="ignition::gazebo::systems::DiffDrive">
+      <left_joint>left_wheel_joint</left_joint>
+      <right_joint>right_wheel_joint</right_joint>
+      <wheel_separation>0.38</wheel_separation>
+      <wheel_radius>0.05</wheel_radius>
+      <topic>/cmd_vel</topic>
+      <odom_topic>/odom</odom_topic>
+      <frame_id>odom</frame_id>
+      <child_frame_id>base_footprint</child_frame_id>
+      <odom_publish_frequency>50</odom_publish_frequency>
+    </plugin>
+  </gazebo>
+
+  <gazebo reference="lidar_link">
+    <sensor name="lidar_sensor" type="gpu_lidar">
+  <pose>0 0 0 0 0 0</pose>
+  <topic>/scan</topic>
+  <gz_frame_id>lidar_link</gz_frame_id>
+  <update_rate>10</update_rate>
+  <visualize>true</visualize>
+      <lidar>
+        <scan>
+          <horizontal>
+            <samples>360</samples>
+            <resolution>1</resolution>
+            <min_angle>-3.14159</min_angle>
+            <max_angle>3.14159</max_angle>
+          </horizontal>
+        </scan>
+        <range>
+          <min>0.12</min>
+          <max>6.0</max>
+          <resolution>0.01</resolution>
+        </range>
+      </lidar>
+    </sensor>
+  </gazebo>
+
+</robot>

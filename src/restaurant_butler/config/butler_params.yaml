@@ -1,0 +1,20 @@
+robot_controller:
+  ros__parameters:
+    home_position: [0.0, 0.0]
+    kitchen_position: [-2.8, 1.9]
+    table_names: ["table1", "table2", "table3"]
+    table_x: [-0.15, -0.15, -0.15]
+    table_y: [2.1, -0.2, -2.7]
+    require_kitchen_confirm: true
+    require_table_confirm: true
+    kitchen_timeout_sec: 20.0
+    table_timeout_sec: 20.0
+    auto_dwell_sec: 2.0
+    goal_tolerance: 0.20
+    max_linear_speed: 0.28
+    max_angular_speed: 0.75
+    publish_tf: true
+
+kitchen_manager:
+  ros__parameters:
+    prep_time_sec: 5.0
